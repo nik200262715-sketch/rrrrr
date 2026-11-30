@@ -29,6 +29,33 @@ h2{font-size:40px}
   .sec,.wrap{padding-left:20px;padding-right:20px}
   .pad-lg{padding:28px!important}
 }
+/* Квиз */
+.quiz{flex:1 1 420px;min-width:0;background:#F6F8FB;border:1px solid #E1E7EF;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.q-progress{height:6px;background:#E1E7EF;border-radius:3px;overflow:hidden}
+.q-progress span{display:block;height:100%;width:0;background:#3CC8E8;transition:width .25s}
+.q-step{display:none;flex-direction:column;gap:12px}
+.q-step.active{display:flex}
+.q-title{font-family:Manrope,sans-serif;font-weight:700;font-size:21px}
+.q-opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;padding:14px 18px;border:1px solid #D3DCE8;border-radius:10px;background:#fff;color:#0E1B2C;cursor:pointer}
+.q-opt:hover,.q-opt.sel{border-color:#0B6E8A;background:#E3F6FB}
+.q-in{font:inherit;font-size:16px;padding:14px 16px;border:1px solid #D3DCE8;border-radius:10px;width:100%;background:#fff}
+.q-in:focus{outline:2px solid #3CC8E8;border-color:#3CC8E8}
+.q-row{display:flex;flex-wrap:wrap;gap:8px}
+.q-row .q-opt{width:auto;flex:1 1 120px;text-align:center;padding:12px}
+.q-agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#4A5A70}
+.q-agree input{margin-top:3px}
+.q-err{color:#C0392B;font-size:14px;min-height:0}
+.q-back{background:none;border:0;color:#4A5A70;font:inherit;font-size:14px;cursor:pointer;padding:0;align-self:flex-start}
+.q-submit{border:0;cursor:pointer;background:#3CC8E8;color:#0E1B2C;justify-content:center}
+.q-submit:hover{background:#2BB5D6}
+/* Липкая панель на мобильном */
+.sticky-cta{display:none}
+@media (max-width:640px){
+  .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(14,27,44,.96);box-shadow:0 -4px 16px rgba(0,0,0,.15)}
+  .sticky-cta a{flex:1;justify-content:center;padding:14px 10px;font-size:15px}
+  body{padding-bottom:76px}
+  .quiz{padding:22px}
+}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -65,7 +92,7 @@ h2{font-size:40px}
 <h1 style="font-size:56px;line-height:1.08">Банки отказывают? Подберём тот, где вас одобрят</h1>
 <p style="margin:0;font-size:20px;color:#C9D4E3;max-width:600px">Разберём, почему приходят отказы, и подадим заявку точечно — туда, где у вашего профиля реальные шансы. Оплата только после того, как деньги поступят на ваш счёт.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">
-<a href="https://wa.me/message/NQV75HETHBFLD1" target="_blank" rel="noopener" class="btn" style="background:#3CC8E8;color:#0E1B2C">Получить консультацию</a>
+<a href="#quiz" class="btn" style="background:#3CC8E8;color:#0E1B2C">Узнать свои шансы за 1 минуту</a>
 <a href="https://wa.me/message/NQV75HETHBFLD1" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
 <a href="https://max.ru/u/f9LHodD0cOJ6WhOMOP-uVsOKopgBAEigSnt3wqaEqvZ4PzVsBDI55-8it3U" class="btn btn-ghost" target="_blank" rel="noopener">MAX</a>
 </div>
@@ -141,6 +168,10 @@ h2{font-size:40px}
 <div class="card" style="padding:24px 28px;gap:8px"><div class="hd" style="font-weight:700;font-size:19px;letter-spacing:0">Что, если банк откажет?</div><div class="muted" style="font-size:16px">Если кредит не одобрят, вы ничего не платите. А если шансов нет изначально, мы скажем об этом сразу.</div></div>
 <div class="card" style="padding:24px 28px;gap:8px"><div class="hd" style="font-weight:700;font-size:19px;letter-spacing:0">Какая будет ставка?</div><div class="muted" style="font-size:16px">Её устанавливает банк, исходя из вашей кредитной истории и дохода. Реальный диапазон назовём после анализа.</div></div>
 <div class="card" style="padding:24px 28px;gap:8px"><div class="hd" style="font-weight:700;font-size:19px;letter-spacing:0">Можно работать удалённо?</div><div class="muted" style="font-size:16px">Да. Консультация, анализ и сопровождение проходят в WhatsApp и MAX — из любого города.</div></div>
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd" style="font-weight:700;font-size:19px;letter-spacing:0">Сколько времени занимает подбор?</div><div class="muted" style="font-size:16px">Первичную оценку шансов даём в день обращения. Сам подбор и решение банка обычно занимают от нескольких дней — точный срок зависит от вашей ситуации и банка.</div></div>
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd" style="font-weight:700;font-size:19px;letter-spacing:0">Какие документы нужны?</div><div class="muted" style="font-size:16px">Для начала — только паспорт и данные о доходе. Полный список зависит от банка, мы скажем заранее, что подготовить.</div></div>
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd" style="font-weight:700;font-size:19px;letter-spacing:0">Это безопасно? Куда уходят мои данные?</div><div class="muted" style="font-size:16px">Данные используем только для подбора банка и не передаём третьим лицам без вашего согласия. Деньги банк перечисляет напрямую вам — мы к ним доступа не имеем.</div></div>
+<div class="card" style="padding:24px 28px;gap:8px"><div class="hd" style="font-weight:700;font-size:19px;letter-spacing:0">Чем это лучше, чем подать заявку самому?</div><div class="muted" style="font-size:16px">Каждая заявка видна в кредитной истории, и после нескольких отказов шансы падают. Мы сначала находим причину отказов и подаём заявку точечно — туда, где у вашего профиля есть шанс.</div></div>
 </div>
 </section>
 
@@ -159,15 +190,170 @@ h2{font-size:40px}
 </div>
 </div>
 
+<div class="quiz" id="quiz">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+<div class="hd" style="font-size:22px;letter-spacing:-0.01em">Узнайте свои шансы на одобрение</div>
+<div class="muted" style="font-size:14px;white-space:nowrap" id="qCount">1 из 5</div>
+</div>
+<div class="q-progress"><span id="qBar"></span></div>
+
+<div class="q-step active" data-key="Сумма">
+<div class="q-title">Какая сумма вам нужна?</div>
+<button type="button" class="q-opt">до 300 тыс. ₽</button>
+<button type="button" class="q-opt">300 тыс. – 1 млн ₽</button>
+<button type="button" class="q-opt">1 – 3 млн ₽</button>
+<button type="button" class="q-opt">3 – 5 млн ₽</button>
+</div>
+<div class="q-step" data-key="Действующие кредиты">
+<div class="q-title">Есть ли у вас действующие кредиты или кредитные карты?</div>
+<button type="button" class="q-opt">Нет</button>
+<button type="button" class="q-opt">1–2</button>
+<button type="button" class="q-opt">3 и больше</button>
+<button type="button" class="q-back">← Назад</button>
+</div>
+<div class="q-step" data-key="Отказы за 3 месяца">
+<div class="q-title">Были ли отказы банков за последние 3 месяца?</div>
+<button type="button" class="q-opt">Не было</button>
+<button type="button" class="q-opt">1–2 отказа</button>
+<button type="button" class="q-opt">3 и больше</button>
+<button type="button" class="q-back">← Назад</button>
+</div>
+<div class="q-step" data-key="Доход">
+<div class="q-title">Как вы можете подтвердить доход?</div>
+<button type="button" class="q-opt">Официальная зарплата</button>
+<button type="button" class="q-opt">ИП</button>
+<button type="button" class="q-opt">Самозанятый</button>
+<button type="button" class="q-opt">Неофициальный доход</button>
+<button type="button" class="q-back">← Назад</button>
+</div>
+<form class="q-step" id="qForm" novalidate>
+<div class="q-title">Последний шаг: куда отправить оценку?</div>
+<input class="q-in" name="name" placeholder="Ваше имя" autocomplete="given-name">
+<input class="q-in" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel">
+<div style="font-size:14px;font-weight:600">Как удобнее связаться?</div>
+<div class="q-row" id="qContact">
+<button type="button" class="q-opt sel">Звонок</button>
+<button type="button" class="q-opt">WhatsApp</button>
+<button type="button" class="q-opt">MAX</button>
+</div>
+<label class="q-agree"><input type="checkbox" name="agree"> <span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank">политикой конфиденциальности</a></span></label>
+<div class="q-err" id="qErr"></div>
+<button type="submit" class="btn q-submit">Узнать мои шансы</button>
+<button type="button" class="q-back">← Назад</button>
+</form>
+<div class="q-step" id="qDone">
+<div class="q-title">Спасибо! Заявка принята</div>
+<p class="muted" style="margin:0">Мы свяжемся с вами в течение часа с 8:00 до 22:00 и расскажем, какие у вас шансы и в какие банки стоит подавать.</p>
+</div>
+<div class="q-step" id="qManual">
+<div class="q-title">Почти готово — отправьте ответы нам</div>
+<p class="muted" style="margin:0">Мы скопировали ваши ответы. Откройте мессенджер и вставьте их в сообщение — менеджер ответит с оценкой шансов.</p>
+<textarea class="q-in" id="qText" rows="6" readonly style="font-size:14px;resize:none"></textarea>
+<div class="q-row">
+<a href="https://wa.me/message/NQV75HETHBFLD1" class="btn" style="background:#25D366;color:#0E1B2C;justify-content:center;flex:1" target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://max.ru/u/f9LHodD0cOJ6WhOMOP-uVsOKopgBAEigSnt3wqaEqvZ4PzVsBDI55-8it3U" class="btn" style="background:#0E1B2C;color:#fff;justify-content:center;flex:1" target="_blank" rel="noopener">MAX</a>
+</div>
+</div>
+<div class="muted" style="font-size:13px">Бесплатно и ни к чему не обязывает. Оплата — только после выдачи кредита.</div>
+</div>
+
 </div>
 </section>
 
 <footer class="dark" style="color:#9FB0C7;font-size:14px">
 <div class="wrap" style="padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between">
-<div>© КредитПоток</div>
+<div>© КредитПоток · <a href="privacy.html" style="color:#9FB0C7">Политика конфиденциальности</a></div>
 <div>Мы не являемся банком и не выдаём кредиты. Решение о выдаче принимает банк.</div>
 </div>
 </footer>
 
+<div class="sticky-cta">
+<a href="https://wa.me/message/NQV75HETHBFLD1" class="btn" style="background:#25D366;color:#0E1B2C" target="_blank" rel="noopener">WhatsApp</a>
+<a href="#quiz" class="btn" style="background:#3CC8E8;color:#0E1B2C">Узнать шансы</a>
+</div>
+
+<script>
+/* ===== НАСТРОЙКИ =====
+   FORM_ENDPOINT — адрес, куда отправлять заявки (например, Formspree или ваш скрипт). Пока пусто —
+   ответы копируются и человек отправляет их в мессенджер сам.
+   WA_PHONE — ваш номер WhatsApp в формате 79991234567: тогда ответы сразу подставятся в сообщение. */
+var FORM_ENDPOINT = "";
+var WA_PHONE = "";
+var YM_ID = 114748153;
+
+function goal(name){ try{ if(window.ym) ym(YM_ID,'reachGoal',name); }catch(e){} }
+
+/* Цели Метрики на клики по мессенджерам */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a'); if(!a) return;
+  if(a.href.indexOf('wa.me')>-1) goal('click_whatsapp');
+  else if(a.href.indexOf('max.ru')>-1) goal('click_max');
+  else if(a.getAttribute('href')==='#quiz') goal('quiz_open');
+});
+
+/* Квиз */
+(function(){
+  var quiz=document.getElementById('quiz'); if(!quiz) return;
+  var steps=[].slice.call(quiz.querySelectorAll('.q-step')).filter(function(s){return s.id!=='qDone'&&s.id!=='qManual';});
+  var bar=document.getElementById('qBar'), cnt=document.getElementById('qCount');
+  var answers={}, i=0, started=false, contact='Звонок';
+  function show(n){
+    steps.forEach(function(s,k){s.classList.toggle('active',k===n);});
+    i=n; bar.style.width=(n/steps.length*100)+'%'; cnt.textContent=(n+1)+' из '+steps.length;
+  }
+  function finish(id){
+    [].forEach.call(quiz.querySelectorAll('.q-step'),function(s){s.classList.remove('active');});
+    document.getElementById(id).classList.add('active'); bar.style.width='100%'; cnt.textContent='';
+  }
+  steps.forEach(function(s){
+    [].forEach.call(s.querySelectorAll(':scope > .q-opt'),function(b){
+      b.addEventListener('click',function(){
+        if(!started){started=true;goal('quiz_start');}
+        [].forEach.call(s.querySelectorAll('.q-opt'),function(x){x.classList.remove('sel');});
+        b.classList.add('sel'); answers[s.dataset.key]=b.textContent;
+        setTimeout(function(){show(i+1);},150);
+      });
+    });
+    var back=s.querySelector('.q-back'); if(back) back.addEventListener('click',function(){show(Math.max(0,i-1));});
+  });
+  [].forEach.call(document.querySelectorAll('#qContact .q-opt'),function(b){
+    b.addEventListener('click',function(){
+      [].forEach.call(document.querySelectorAll('#qContact .q-opt'),function(x){x.classList.remove('sel');});
+      b.classList.add('sel'); contact=b.textContent;
+    });
+  });
+  var form=document.getElementById('qForm'), err=document.getElementById('qErr');
+  form.phone.addEventListener('input',function(){
+    var d=this.value.replace(/\D/g,''); if(d[0]==='8') d='7'+d.slice(1); if(d && d[0]!=='7') d='7'+d; d=d.slice(0,11);
+    var r='+7'; if(d.length>1) r+=' ('+d.slice(1,4); if(d.length>=4) r+=') '+d.slice(4,7); if(d.length>=7) r+='-'+d.slice(7,9); if(d.length>=9) r+='-'+d.slice(9,11);
+    this.value=d?r:'';
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var name=form.name.value.trim(), phone=form.phone.value, digits=phone.replace(/\D/g,'');
+    if(!name){err.textContent='Укажите имя';return;}
+    if(digits.length!==11){err.textContent='Проверьте номер телефона';return;}
+    if(!form.agree.checked){err.textContent='Нужно согласие на обработку данных';return;}
+    var lines=['Заявка с сайта КредитПоток','Имя: '+name,'Телефон: '+phone,'Связаться: '+contact];
+    for(var k in answers) lines.push(k+': '+answers[k]);
+    var text=lines.join('\n');
+    goal('lead_form');
+    if(FORM_ENDPOINT){
+      fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({name:name,phone:phone,contact:contact,answers:answers,message:text})})
+      .then(function(r){ if(!r.ok) throw 0; finish('qDone'); })
+      .catch(function(){ manual(text); });
+    } else if(WA_PHONE){
+      window.open('https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(text),'_blank'); finish('qDone');
+    } else { manual(text); }
+  });
+  function manual(text){
+    document.getElementById('qText').value=text;
+    try{ navigator.clipboard.writeText(text).catch(function(){}); }catch(e){}
+    finish('qManual');
+  }
+  show(0);
+})();
+</script>
 </body>
 </html>
