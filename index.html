@@ -290,11 +290,13 @@ h2{font-size:40px}
 <p class="muted" style="margin:0">Мы свяжемся с вами в течение часа с 8:00 до 22:00 и расскажем, какие у вас шансы и в какие банки стоит подавать.</p>
 </div>
 <div class="q-step" id="qManual">
-<div class="q-title">Почти готово — отправьте ответы нам</div>
-<p class="muted" style="margin:0">Откройте WhatsApp или MAX и отправьте текст ниже. Если он не вставился автоматически, скопируйте его из поля.</p>
-<textarea class="q-in" id="qText" rows="6" readonly style="font-size:14px;resize:none"></textarea>
+<div class="q-title">Отправьте анкету менеджеру</div>
+<p class="muted" style="margin:0">В WhatsApp текст анкеты подставится автоматически. Для MAX скопируйте анкету и вставьте её в чат.</p>
+<textarea class="q-in" id="qText" rows="6" readonly aria-label="Текст анкеты" style="font-size:14px;resize:none"></textarea>
+<button type="button" class="btn q-submit" id="qCopy">Скопировать анкету</button>
+<div id="qCopyStatus" class="muted" role="status" style="font-size:14px"></div>
 <div class="q-row">
-<a href="https://wa.me/message/NQV75HETHBFLD1" class="btn" style="background:#25D366;color:#0E1B2C;justify-content:center;flex:1" target="_blank" rel="noopener">WhatsApp</a>
+<a id="qWhatsApp" href="https://wa.me/message/NQV75HETHBFLD1" class="btn" style="background:#25D366;color:#0E1B2C;justify-content:center;flex:1" target="_blank" rel="noopener">WhatsApp</a>
 <a href="https://max.ru/u/f9LHodD0cOJ6WhOMOP-uVsOKopgBAEigSnt3wqaEqvZ4PzVsBDI55-8it3U" class="btn" style="background:#0E1B2C;color:#fff;justify-content:center;flex:1" target="_blank" rel="noopener">MAX</a>
 </div>
 </div>
@@ -322,8 +324,19 @@ h2{font-size:40px}
    ответы копируются и человек отправляет их в мессенджер сам.
    WA_PHONE — ваш номер WhatsApp в формате 79991234567: тогда ответы сразу подставятся в сообщение. */
 var FORM_ENDPOINT = "";
-var WA_PHONE = "";
+var WA_PHONE = "79998227987";
 var YM_ID = 114748153;
+
+function whatsappUrl(message){
+  return 'https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(message);
+}
+
+if(WA_PHONE){
+  var greeting='Здравствуйте! Хочу узнать, какие у меня шансы на кредит.';
+  document.querySelectorAll('a[href^="https://wa.me/message/"]').forEach(function(link){
+    link.href=whatsappUrl(greeting);
+  });
+}
 
 function goal(name){ try{ if(window.ym) ym(YM_ID,'reachGoal',name); }catch(e){} }
 
@@ -388,13 +401,27 @@ document.addEventListener('click',function(e){
         body:JSON.stringify({name:'',phone:phone,contact:contact,answers:answers,message:text})})
       .then(function(r){ if(!r.ok) throw 0; goal('lead_form'); finish('qDone'); })
       .catch(function(){ manual(text); });
-    } else if(WA_PHONE){
-      window.open('https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(text),'_blank','noopener'); manual(text);
     } else { manual(text); }
   });
+  var copyText=document.getElementById('qText');
+  var copyStatus=document.getElementById('qCopyStatus');
+
+  document.getElementById('qCopy').addEventListener('click',async function(){
+    try{
+      await navigator.clipboard.writeText(copyText.value);
+      copyStatus.textContent='Анкета скопирована. Вставьте её в чат и нажмите «Отправить».';
+      goal('quiz_copy');
+    }catch(error){
+      copyText.focus();
+      copyText.select();
+      copyStatus.textContent='Текст выделен. Скопируйте его и вставьте в чат.';
+    }
+  });
+
   function manual(text){
-    document.getElementById('qText').value=text;
-    try{ navigator.clipboard.writeText(text).catch(function(){}); }catch(e){}
+    copyText.value=text;
+    copyStatus.textContent='';
+    if(WA_PHONE) document.getElementById('qWhatsApp').href=whatsappUrl(text);
     finish('qManual');
   }
   show(0);
