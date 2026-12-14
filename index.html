@@ -242,6 +242,34 @@ header .wrap>a{border-color:#e9bb78}
 @media(prefers-reduced-motion:no-preference){
  .hero .hero-type span[data-typing]::after{animation:kp-caret .64s step-end infinite}
 }
+
+#mfo-offers{scroll-margin-top:24px;padding-top:48px;padding-bottom:72px}
+#mfo-offers .picker{display:flex;align-items:end;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid #E1E7EF;border-radius:14px;padding:18px}
+#mfo-offers .picker h2{flex-basis:100%;font-size:22px}
+#mfo-offers .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 1 270px;min-width:0}
+#mfo-offers label{display:grid;gap:4px;font-size:14px;color:#4A5A70}
+#mfo-offers select{width:100%;padding:10px;border:1px solid #C9D4E3;border-radius:9px;font:inherit;color:#0E1B2C;background:#F6F8FB}
+#mfo-offers .btn{font:inherit;font-weight:700;justify-content:center;text-align:center;border:0;cursor:pointer;background:#0E1B2C;color:#fff;padding:11px 16px}
+#mfo-offers .btn:hover{background:#1E3854}
+#mfo-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+#mfo-offers [hidden]{display:none}
+#mfo-offers .card h3{display:flex;align-items:center;gap:6px;margin:0;font:800 21px Manrope,system-ui,sans-serif}
+#mfo-offers .card h3 img{object-fit:contain}
+#mfo-offers .card p,#mfo-offers .card dl{margin:0}
+#mfo-offers .card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;margin:5px 0}
+#mfo-offers .card dd{margin:0;text-align:right;font-weight:700}
+#mfo-offers .note{border-radius:8px;padding:10px 12px;background:#EAF3F8;font-size:14px}
+#mfo-offers details{font-size:14px}
+#mfo-offers summary{cursor:pointer;font-weight:700}
+#mfo-offers .card .btn{margin-top:auto}
+#mfo-offers .wordmark span{color:#4d7609}
+@media(max-width:640px){#mfo-offers .picker>.btn{width:100%}}
+
+.hero-actions .hero-mfo-cta{background:#ffdb70;color:#17233a;flex:0 0 100%;min-height:72px;padding:18px 24px;gap:16px;justify-content:center;text-align:center;font-size:clamp(20px,3vw,26px);line-height:1.2;font-weight:800;box-shadow:0 4px 16px #0005}
+.hero-actions .hero-mfo-cta:hover{background:#ffe9a4;color:#17233a}
+.hero-actions .hero-mfo-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero-mfo-cta span{font-size:28px;line-height:1}
+@media(max-width:640px){.hero-actions .hero-mfo-cta{width:100%}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -267,6 +295,7 @@ header .wrap>a{border-color:#e9bb78}
 <a href="#price" style="color:#C9D4E3;text-decoration:none">Стоимость</a>
 <a href="#faq" style="color:#C9D4E3;text-decoration:none">Вопросы</a>
 <a href="#quiz" style="color:#C9D4E3;text-decoration:none">Пройти опрос</a>
+<a href="#mfo-offers" style="color:#C9D4E3;text-decoration:none">Кредиты до 100 000 руб</a>
 </nav>
 <a href="https://wa.me/message/NQV75HETHBFLD1" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:none;font-size:16px">Написать нам</a>
 </div>
@@ -284,6 +313,7 @@ header .wrap>a{border-color:#e9bb78}
       <p class="hero-description">Разберём причины отказов и подберём банк под вашу ситуацию. Оплата только после получения денег.</p>
       <p class="hero-type"><span>Консультация онлайн</span></p>
       <div class="hero-actions">
+        <a href="#mfo-offers" class="btn hero-mfo-cta">Кредиты до 100 000 руб <span aria-hidden="true">↓</span></a>
         <a href="#quiz" class="btn" style="background:#3CC8E8;color:#0E1B2C">Узнать свои шансы за 1 минуту</a>
         <a href="https://wa.me/message/NQV75HETHBFLD1" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://max.ru/u/f9LHodD0cOJ6WhOMOP-uVsOKopgBAEigSnt3wqaEqvZ4PzVsBDI55-8it3U" class="btn btn-ghost" target="_blank" rel="noopener">MAX</a>
@@ -500,6 +530,101 @@ header .wrap>a{border-color:#e9bb78}
 
 </div>
 </section>
+
+<section id="mfo-offers" class="sec" aria-labelledby="mfo-heading"><div class="head"><div><h2 id="mfo-heading" tabindex="-1">Кредиты до 100 000 руб</h2><p class="muted">Сравните суммы, сроки и условия. Выдача возможна в день подачи заявки при одобрении. Точный срок зависит от выбранной МФО.</p></div></div>
+<form class="picker" id="mfo-picker"><h2>Подобрать займ</h2><div class="fields">
+<label>Сумма<select id="mfo-amount"><option value="1000">1 000 ₽</option><option value="3000">3 000 ₽</option><option value="5000">5 000 ₽</option><option value="10000" selected>10 000 ₽</option><option value="15000">15 000 ₽</option><option value="20000">20 000 ₽</option><option value="30000">30 000 ₽</option><option value="50000">50 000 ₽</option><option value="100000">100 000 ₽</option></select></label>
+<label>Срок<select id="mfo-term"><option value="3">3 дня</option><option value="5">5 дней</option><option value="7">7 дней</option><option value="14" selected>14 дней</option><option value="21">21 день</option><option value="30">30 дней</option><option value="60">60 дней</option><option value="180">180 дней</option><option value="365">365 дней</option><option value="730">730 дней</option><option value="1800">1 800 дней</option></select></label></div>
+<button class="btn">Показать предложения</button></form><p id="mfo-count" class="muted" role="status"></p><p class="note">Оценивайте свои финансовые возможности и риски. Перед оформлением изучите условия займа в документах выбранной МФО.</p>
+<div id="mfo-cards">
+<article class="card" id="mfo-webbankir">
+<h3><img width="34" height="34" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PGNpcmNsZSBjeD0iMTgiIGN5PSIxOCIgcj0iMTgiIGZpbGw9IiNmZmRhNTAiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNDMgMTggMjApIiBzdHJva2U9IiMyNjIzMWQiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iOSIgeT0iMTMiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNCIgcng9IjEuNSIgZmlsbD0iI2ZmZmRmMyIvPjxwYXRoIGQ9Ik0yMiAxM2g1djVoLTV6IiBmaWxsPSIjMjYyMzFkIi8+PHBhdGggZD0iTTEzIDIxaDdtLTcgM2g0IiBmaWxsPSJub25lIi8+PC9nPjxwYXRoIGQ9Ik0xMSA1LjJjMyAyLjggMTEgMi44IDE0IDAtMS42IDMuOS00LjEgNS4zLTcgNS4zUzEyLjYgOS4xIDExIDUuMloiIGZpbGw9IiMyNjIzMWQiLz48L3N2Zz4="> WEBBANKIR</h3>
+<div><strong>ООО МКК «ВЭББАНКИР»</strong><p>Заявка и получение денег онлайн, без посещения офиса.</p></div>
+<dl><div><dt>Сумма</dt><dd>1 000–100 000 ₽</dd></div><div><dt>Срок</dt><dd>7–365 дней</dd></div><div><dt>ПСК по данным кредитора</dt><dd>292,000% годовых</dd></div><div><dt>Ставка</dt><dd>0–0,8% в день</dd></div><div><dt>Возраст по условиям акции</dt><dd>20–100 лет</dd></div></dl>
+<p class="note" id="mfo-promo"><strong>0% на первый заём до 30 000 ₽ на срок до 21 дня.</strong> Ставка действует при соблюдении правил акции и погашении в срок. При просрочке кредитор пересчитывает проценты по ставке 0,8% в день. <a href="https://static.wbbankir.ru/public/docs/promo/terms_free_loan.pdf">Правила акции</a>.</p>
+<p id="mfo-webbankir-selection" role="status"></p>
+<details><summary>География оффера</summary><p>По предоставленному описанию оффера — РФ, включая Крым, за исключением Чечни, ЛНР и ДНР. Проверьте доступность по вашему региону у кредитора.</p></details>
+<a class="btn" href="https://t.fincpanetwork.ru/click/10668/77?erid=2W5zFHR4ffP" rel="sponsored">Оформить кредит в ВЭББАНКИР</a>
+</article>
+<article class="card" id="mfo-moneyman">
+<h3 class="wordmark"><span>Money</span>Man</h3>
+<div><strong>ООО МФК «Мани Мен»</strong><p>Заявка на заём на карту оформляется онлайн из любого региона России.</p></div>
+<dl><div><dt>Сумма</dt><dd>3 000–100 000 ₽</dd></div><div><dt>Срок</dt><dd>5–1 800 дней</dd></div><div><dt>ПСК по данным кредитора</dt><dd>281–292% годовых</dd></div><div><dt>Ставка</dt><dd>0–0,8% в день</dd></div><div><dt>Возраст</dt><dd>18–70 лет</dd></div></dl>
+<p class="note"><strong>Первый заём до 49 900 ₽ под 0% на срок до 7 дней.</strong> Ставка действует при погашении в срок. <a href="https://moneyman.ru/products/pervyj-zaym-bez-procentov/">Условия первого займа</a>.</p>
+<p id="mfo-moneyman-selection"></p>
+<details><summary>Требования к заёмщику</summary><p>Гражданство РФ, возраст от 18 до 70 лет, паспорт, мобильный телефон и доступ в интернет. При оформлении могут потребоваться СНИЛС, электронная почта и данные банковской карты.</p></details>
+<a class="btn" href="https://t.fincpanetwork.ru/click/10668/101/1?erid=2W5zFGacKGm" rel="sponsored">Оформить кредит в MoneyMan</a>
+</article>
+<article class="card" id="mfo-maxcredit">
+<h3 class="wordmark" style="color:#bc202a"><span style="color:#303591">Max.</span>Credit</h3>
+<div><strong>ООО МКК «М-ДЕНЬГИ»</strong><p>Онлайн-заявка на заём с перечислением на банковскую карту.</p></div>
+<dl><div><dt>Сумма по калькулятору кредитора</dt><dd>5 000–30 000 ₽</dd></div><div><dt>Срок</dt><dd>3–30 дней</dd></div><div><dt>Возраст</dt><dd>18–65 лет</dd></div></dl>
+<p class="note"><strong>Первый заём без процентов по условиям партнёрского предложения.</strong> Доступность акции, её условия и полную стоимость займа уточняйте у кредитора перед оформлением.</p>
+<details><summary>География оффера</summary><p>По условиям партнёрского предложения — Россия, кроме Северного Кавказа.</p><p><a href="https://max.credit/legal-doc?file=loan_info_2&amp;requisite=md240404">Документы кредитора</a></p></details>
+<a class="btn" href="https://t.fincpanetwork.ru/click/10668/106?erid=LjN8KN99W" rel="sponsored">Оформить кредит в Max.Credit</a>
+</article>
+<article class="card" id="mfo-fin5">
+<h3 class="wordmark">FIN<span style="color:#613498">5</span></h3>
+<div><strong>ООО «МКК «Финскай»</strong><p>Онлайн-заявка на заём с перечислением на банковскую карту.</p></div>
+<dl><div><dt>Сумма по этому офферу</dt><dd>3 000–30 000 ₽</dd></div><div><dt>Срок</dt><dd>7–30 дней</dd></div><div><dt>Ставка</dt><dd>0,8% в день</dd></div></dl>
+<details><summary>Требования по офферу</summary><p>Возраст от 21 года и доход от 50 000 ₽. Доступную сумму, полную стоимость займа и окончательные условия уточняйте у кредитора.</p></details>
+<a class="btn" href="https://t.fincpanetwork.ru/click/10668/966?erid=2W5zFK5wZVz" rel="sponsored">Оформить кредит в FIN5</a>
+</article>
+<article class="card" id="mfo-bunnymoney">
+<h3 class="wordmark" style="color:#885500">Bunny Money</h3>
+<div><p>Заявку на заём можно подать онлайн с телефона или компьютера.</p></div>
+<dl><div><dt>Сумма по этому предложению</dt><dd>1 000–30 000 ₽</dd></div><div><dt>Срок</dt><dd>3–30 дней</dd></div><div><dt>Ставка</dt><dd>0–0,8% в день</dd></div></dl>
+<details><summary>Условия займа</summary><p>Точную ставку и полную стоимость займа уточняйте в индивидуальных условиях договора. <a href="https://bunnymoney.ru/conditions/">Документы кредитора</a>.</p></details>
+<a class="btn" href="https://t.fincpanetwork.ru/click/10668/968" rel="sponsored">Оформить кредит в Bunny Money</a>
+</article></div><div class="empty" id="mfo-empty" hidden><p>Для этой суммы и срока нет предложений.</p><button class="btn" id="mfo-reset">Сбросить фильтры</button></div></section>
+<script>
+(() => {
+const get = id => document.getElementById('mfo-' + id);
+const picker = get('picker');
+const number = new Intl.NumberFormat('ru-RU');
+const offers = [
+  { id: 'webbankir', min: 1000, max: 100000, minTerm: 7, maxTerm: 365, promoMax: 30000, promoTerm: 21 },
+  { id: 'moneyman', min: 3000, max: 100000, minTerm: 5, maxTerm: 1800, promoMax: 49900, promoTerm: 7 },
+  { id: 'maxcredit', min: 5000, max: 30000, minTerm: 3, maxTerm: 30 },
+  { id: 'fin5', min: 3000, max: 30000, minTerm: 7, maxTerm: 30 },
+  { id: 'bunnymoney', min: 1000, max: 30000, minTerm: 3, maxTerm: 30 }
+];
+
+function render() {
+  const amount = Number(get('amount').value);
+  const term = Number(get('term').value);
+  let count = 0;
+  for (const offer of offers) {
+    const fits = amount >= offer.min && amount <= offer.max && term >= offer.minTerm && term <= offer.maxTerm;
+    get(offer.id).hidden = !fits;
+    if (!fits) continue;
+    count += 1;
+    if (offer.promoMax === undefined) continue;
+    const fitsPromo = amount <= offer.promoMax && term <= offer.promoTerm;
+    get(offer.id + '-selection').textContent = fitsPromo
+      ? 'Выбранные сумма и срок подходят под лимиты акции. Проверьте право на участие у кредитора.'
+      : 'Выбранная сумма или срок выходят за лимиты акции 0%. Уточните доступные условия у кредитора.';
+  }
+  get('empty').hidden = count > 0;
+  get('count').textContent = 'Найдено: ' + count + ' · ' + number.format(amount) + ' ₽ на ' + term + ' дн.';
+}
+
+function applyFilters() {
+  render();
+  get('heading').focus();
+}
+
+picker.addEventListener('submit', event => {
+  event.preventDefault();
+  applyFilters();
+});
+get('reset').addEventListener('click', () => {
+  picker.reset();
+  applyFilters();
+});
+render();
+})();
+</script>
 
 <footer class="dark" style="color:#9FB0C7;font-size:14px">
 <div class="wrap" style="padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between">
