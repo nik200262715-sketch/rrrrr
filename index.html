@@ -275,6 +275,17 @@ header .wrap>a{border-color:#e9bb78}
 #credit-cards button.btn{font:inherit;font-weight:700;justify-content:center;border:0;cursor:pointer;background:#0E1B2C;color:#fff;padding:11px 16px}
 #credit-cards button.btn:hover{background:#1E3854}
 @media(max-width:640px){#credit-cards .picker>.btn{width:100%}}
+#services{scroll-margin-top:24px}
+.service-grid{margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-grid h3{margin:0;font:700 clamp(23px,2.1vw,30px)/1.2 var(--serif);color:var(--ink)}
+.service-grid p{margin:0 0 10px;color:var(--muted)}
+.service-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.service-links .btn{flex:1 1 100px;justify-content:center;min-height:46px;padding:11px 12px;color:white;background:#3452b8;font-size:16px}
+.service-links .btn[href^="https://wa.me/"]{background:#147346}
+.service-links .service-telegram{background:#086f9f}
+.service-links .btn:hover{filter:brightness(.88)}
+.service-links .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:740px){.service-grid{grid-template-columns:1fr}.service-grid .card{padding:18px}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -364,6 +375,21 @@ header .wrap>a{border-color:#e9bb78}
 .kp-cases-chevron{font-size:23px;line-height:1}.kp-cases-more[open] .kp-cases-chevron{transform:rotate(180deg)}
 .kp-cases-extra{margin-top:16px}
 </style>
+<style>
+.btn.tg-link{background:#086f9f!important;color:white!important;justify-content:center;border:0}
+.btn.tg-link:hover{filter:brightness(.9)}
+.btn.price-tg{padding:11px 15px;font-size:15px}
+.hero .hero-contact-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero .hero-actions .hero-contact{padding-inline:6px;gap:5px;font-size:clamp(15px,1.35vw,19px)}
+@media(max-width:640px){
+  .sticky-cta a.btn{min-width:0;font-size:13px;padding:12px 3px;text-align:center;line-height:1.2}
+  .sticky-cta{gap:5px;padding-inline:8px}
+}
+@media(max-width:480px),(min-width:861px) and (max-width:1080px){
+  .hero .hero-contact-row{grid-template-columns:1fr 1fr}
+  .hero .hero-contact-row .tg-link,.kp-cases-actions .case-tg{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -371,6 +397,7 @@ header .wrap>a{border-color:#e9bb78}
 <div class="wrap" style="padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
 <div class="hd" style="font-size:22px;letter-spacing:-0.01em">Кредит <span style="color:#3CC8E8">поток</span></div>
 <nav style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
+<a href="#services" style="text-decoration:none">Услуги</a>
 <a href="#how" style="color:#C9D4E3;text-decoration:none">Как работаем</a>
 <a href="#price" style="color:#C9D4E3;text-decoration:none">Стоимость</a>
 <a href="#faq" style="color:#C9D4E3;text-decoration:none">Вопросы</a>
@@ -398,6 +425,7 @@ header .wrap>a{border-color:#e9bb78}
         <div class="hero-contact-row">
           <a href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5%20%D1%83%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D1%88%D0%B0%D0%BD%D1%81%D1%8B%20%D0%BD%D0%B0%20%D0%BA%D1%80%D0%B5%D0%B4%D0%B8%D1%82." class="btn hero-contact hero-wa" target="_blank" rel="noopener"><span>WhatsApp</span> <span aria-hidden="true">→</span></a>
           <a href="https://max.ru/u/f9LHodD0cOIw3WgEWbdmNjjYiy1kbuvpEXnxKb44EjOy1hTlTxB1PV5erjA" data-max-greeting="true" class="btn hero-contact hero-max" target="_blank" rel="noopener"><span>MAX</span> <span aria-hidden="true">→</span></a>
+<a class="btn tg-link hero-contact" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" >Telegram <span aria-hidden="true">→</span></a>
         </div>
         <p class="hero-contact-note">Бесплатно. Ответ менеджера до часа с 8:00 до 22:00.</p>
         <a href="#quiz" class="hero-quiz-link">Оценить шансы на кредит <span>· 1 минута</span> <span aria-hidden="true">→</span></a>
@@ -414,48 +442,6 @@ header .wrap>a{border-color:#e9bb78}
       <div><dt>8:00 – 22:00</dt><dd>на связи без выходных</dd></div>
     </dl>
   </div>
-</section>
-
-<section id="reviews" class="sec" aria-labelledby="reviews-title" style="display:flex;flex-direction:column;gap:24px">
-<h2 id="reviews-title">Отзывы клиентов</h2>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-<figure class="card" style="margin:0;padding:24px 28px;gap:12px">
-<figcaption>
-<div style="font-size:18px;font-weight:700">Мэри</div>
-<div class="muted" style="font-size:14px">25 ноября</div>
-</figcaption>
-<div><span role="img" aria-label="5 из 5" style="color:#A15C00;letter-spacing:2px">★★★★★</span> <span class="muted" style="font-size:14px">Сделка состоялась</span></div>
-<blockquote style="margin:0;white-space:pre-line">Отличное отношение, великолепное человеческое отношение что очень радует в нынешнее время. Спасибо вам огромное</blockquote>
-</figure>
-<figure class="card" style="margin:0;padding:24px 28px;gap:12px">
-<figcaption>
-<div style="font-size:18px;font-weight:700">Клиент</div>
-<div class="muted" style="font-size:14px">24 ноября</div>
-</figcaption>
-<div><span role="img" aria-label="5 из 5" style="color:#A15C00;letter-spacing:2px">★★★★★</span> <span class="muted" style="font-size:14px">Сделка состоялась</span></div>
-<blockquote style="margin:0;white-space:pre-line">Сразу на основании отчета дают четкий ответ сколько можно взять по максимуму, так что однозначно рекомендую.</blockquote>
-</figure>
-<figure class="card" style="margin:0;padding:24px 28px;gap:12px">
-<figcaption>
-<div style="font-size:18px;font-weight:700">Ярослав</div>
-<div class="muted" style="font-size:14px">22 ноября</div>
-</figcaption>
-<div><span role="img" aria-label="5 из 5" style="color:#A15C00;letter-spacing:2px">★★★★★</span> <span class="muted" style="font-size:14px">Сделка состоялась</span></div>
-<blockquote style="margin:0;white-space:pre-line">Спасибо Вам большое!!!
-Уберегли от больших проблем
-Рекомендую,очень приятное общение</blockquote>
-</figure>
-<figure class="card" style="margin:0;padding:24px 28px;gap:12px">
-<figcaption>
-<div style="font-size:18px;font-weight:700">Евгения</div>
-<div class="muted" style="font-size:14px">22 января</div>
-</figcaption>
-<div><span role="img" aria-label="5 из 5" style="color:#A15C00;letter-spacing:2px">★★★★★</span> <span class="muted" style="font-size:14px">Сделка состоялась</span></div>
-<blockquote style="margin:0;white-space:pre-line">Заметные ребята ! Созвонились , дали дружеские советы по улучшении КИ , сразу чувствовалось грамотность, эмпатичное желание помочь ! И ответили на все вопросы !
-Спасибо Вам большое  за отзывчивость !
-Успехов !!!!</blockquote>
-</figure>
-</div>
 </section>
 
 <section id="cases" class="sec kp-cases" aria-labelledby="cases-title">
@@ -553,6 +539,7 @@ header .wrap>a{border-color:#e9bb78}
     <div class="kp-cases-actions">
       <a class="btn wa" href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D1%8E%20%D1%81%D0%B8%D1%82%D1%83%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B8%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D1%8B%20%D0%BA%D1%80%D0%B5%D0%B4%D0%B8%D1%82%D0%B0." target="_blank" rel="noopener" data-case-cta="wa">WhatsApp →</a>
       <a class="btn max" href="https://max.ru/u/f9LHodD0cOIw3WgEWbdmNjjYiy1kbuvpEXnxKb44EjOy1hTlTxB1PV5erjA" data-max-greeting="true" data-message="Здравствуйте! Хочу обсудить свою ситуацию и узнать, какие есть варианты кредита." target="_blank" rel="noopener" data-case-cta="max">MAX →</a>
+<a class="btn tg-link case-tg" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" data-case-cta="telegram">Telegram →</a>
     </div>
   </div>
   <p class="kp-cases-source">Источник историй и скриншотов: <a href="https://aurex-finance.ru/kejsy" target="_blank" rel="noopener">Aurex Finance</a>. Скриншоты отражают условия отдельных заявок на момент оформления, а не действующие предложения. Результат индивидуален; решение принимает кредитор.</p>
@@ -563,7 +550,86 @@ header .wrap>a{border-color:#e9bb78}
   <p id="kp-case-dialog-caption"></p>
 </dialog>
 
+<section id="reviews" class="sec" aria-labelledby="reviews-title" style="display:flex;flex-direction:column;gap:24px">
+<h2 id="reviews-title">Отзывы клиентов</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+<figure class="card" style="margin:0;padding:24px 28px;gap:12px">
+<figcaption>
+<div style="font-size:18px;font-weight:700">Мэри</div>
+</figcaption>
+<div><span role="img" aria-label="5 из 5" style="color:#A15C00;letter-spacing:2px">★★★★★</span> <span class="muted" style="font-size:14px">Сделка состоялась</span></div>
+<blockquote style="margin:0;white-space:pre-line">Отличное отношение, великолепное человеческое отношение что очень радует в нынешнее время. Спасибо вам огромное</blockquote>
+</figure>
+<figure class="card" style="margin:0;padding:24px 28px;gap:12px">
+<figcaption>
+<div style="font-size:18px;font-weight:700">Клиент</div>
+</figcaption>
+<div><span role="img" aria-label="5 из 5" style="color:#A15C00;letter-spacing:2px">★★★★★</span> <span class="muted" style="font-size:14px">Сделка состоялась</span></div>
+<blockquote style="margin:0;white-space:pre-line">Сразу на основании отчета дают четкий ответ сколько можно взять по максимуму, так что однозначно рекомендую.</blockquote>
+</figure>
+<figure class="card" style="margin:0;padding:24px 28px;gap:12px">
+<figcaption>
+<div style="font-size:18px;font-weight:700">Ярослав</div>
+</figcaption>
+<div><span role="img" aria-label="5 из 5" style="color:#A15C00;letter-spacing:2px">★★★★★</span> <span class="muted" style="font-size:14px">Сделка состоялась</span></div>
+<blockquote style="margin:0;white-space:pre-line">Спасибо Вам большое!!!
+Уберегли от больших проблем
+Рекомендую,очень приятное общение</blockquote>
+</figure>
+<figure class="card" style="margin:0;padding:24px 28px;gap:12px">
+<figcaption>
+<div style="font-size:18px;font-weight:700">Евгения</div>
+</figcaption>
+<div><span role="img" aria-label="5 из 5" style="color:#A15C00;letter-spacing:2px">★★★★★</span> <span class="muted" style="font-size:14px">Сделка состоялась</span></div>
+<blockquote style="margin:0;white-space:pre-line">Заметные ребята ! Созвонились , дали дружеские советы по улучшении КИ , сразу чувствовалось грамотность, эмпатичное желание помочь ! И ответили на все вопросы !
+Спасибо Вам большое  за отзывчивость !
+Успехов !!!!</blockquote>
+</figure>
+</div>
+</section>
 
+
+<section class="sec" id="services" aria-labelledby="services-title">
+  <h2 id="services-title">Дополнительные услуги</h2>
+  <div class="grid service-grid">
+    <article class="card">
+      <h3>Кредитные каникулы</h3>
+      <p>Если ежемесячный платёж стал непосильным, проверим, можно ли временно приостановить выплаты. Поможем собрать документы и подготовить обращение в банк.</p>
+      <div class="service-links">
+        <a class="btn" href="https://max.ru/u/f9LHodD0cOIw3WgEWbdmNjjYiy1kbuvpEXnxKb44EjOy1hTlTxB1PV5erjA" data-max-greeting="true" data-message="Здравствуйте! Хочу узнать, могу ли я оформить кредитные каникулы." target="_blank" rel="noopener" aria-label="Написать в MAX — Кредитные каникулы">MAX</a>
+        <a class="btn" href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BC%D0%BE%D0%B3%D1%83%20%D0%BB%D0%B8%20%D1%8F%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%BA%D1%80%D0%B5%D0%B4%D0%B8%D1%82%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B0%D0%BD%D0%B8%D0%BA%D1%83%D0%BB%D1%8B." target="_blank" rel="noopener" aria-label="Написать в WhatsApp — Кредитные каникулы">WhatsApp</a>
+        <a class="btn service-telegram" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" aria-label="Написать в Telegram — Кредитные каникулы">Telegram</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Возврат страховки по кредиту</h3>
+      <p>Изучим полис и кредитный договор, проверим сроки и основания для возврата денег. Поможем составить заявление и разберём, как отказ от страховки может повлиять на ставку.</p>
+      <div class="service-links">
+        <a class="btn" href="https://max.ru/u/f9LHodD0cOIw3WgEWbdmNjjYiy1kbuvpEXnxKb44EjOy1hTlTxB1PV5erjA" data-max-greeting="true" data-message="Здравствуйте! Хочу узнать, можно ли вернуть деньги за страховку по кредиту." target="_blank" rel="noopener" aria-label="Написать в MAX — Возврат страховки по кредиту">MAX</a>
+        <a class="btn" href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BB%D0%B8%20%D0%B2%D0%B5%D1%80%D0%BD%D1%83%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BD%D1%8C%D0%B3%D0%B8%20%D0%B7%D0%B0%20%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%BE%D0%B2%D0%BA%D1%83%20%D0%BF%D0%BE%20%D0%BA%D1%80%D0%B5%D0%B4%D0%B8%D1%82%D1%83." target="_blank" rel="noopener" aria-label="Написать в WhatsApp — Возврат страховки по кредиту">WhatsApp</a>
+        <a class="btn service-telegram" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" aria-label="Написать в Telegram — Возврат страховки по кредиту">Telegram</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Банкротство физических лиц</h3>
+      <p>Разберём вашу ситуацию с долгами и имуществом. Объясним, подходит ли вам банкротство через МФЦ или суд, сколько может стоить процедура и какие у неё последствия.</p>
+      <div class="service-links">
+        <a class="btn" href="https://max.ru/u/f9LHodD0cOIw3WgEWbdmNjjYiy1kbuvpEXnxKb44EjOy1hTlTxB1PV5erjA" data-max-greeting="true" data-message="Здравствуйте! Хочу получить консультацию по банкротству физических лиц." target="_blank" rel="noopener" aria-label="Написать в MAX — Банкротство физических лиц">MAX</a>
+        <a class="btn" href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%B1%D0%B0%D0%BD%D0%BA%D1%80%D0%BE%D1%82%D1%81%D1%82%D0%B2%D1%83%20%D1%84%D0%B8%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BB%D0%B8%D1%86." target="_blank" rel="noopener" aria-label="Написать в WhatsApp — Банкротство физических лиц">WhatsApp</a>
+        <a class="btn service-telegram" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" aria-label="Написать в Telegram — Банкротство физических лиц">Telegram</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Улучшение кредитной истории</h3>
+      <p>Поможем прочитать кредитный отчёт и проверить, верно ли отражены платежи и закрытые кредиты. Если найдём ошибки, подскажем, как их оспорить. Составим план работы с текущими обязательствами.</p>
+      <div class="service-links">
+        <a class="btn" href="https://max.ru/u/f9LHodD0cOIw3WgEWbdmNjjYiy1kbuvpEXnxKb44EjOy1hTlTxB1PV5erjA" data-max-greeting="true" data-message="Здравствуйте! Хочу разобраться в своей кредитной истории и узнать, как её улучшить." target="_blank" rel="noopener" aria-label="Написать в MAX — Улучшение кредитной истории">MAX</a>
+        <a class="btn" href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BA%D1%80%D0%B5%D0%B4%D0%B8%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8%20%D0%B8%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B5%D1%91%20%D1%83%D0%BB%D1%83%D1%87%D1%88%D0%B8%D1%82%D1%8C." target="_blank" rel="noopener" aria-label="Написать в WhatsApp — Улучшение кредитной истории">WhatsApp</a>
+        <a class="btn service-telegram" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" aria-label="Написать в Telegram — Улучшение кредитной истории">Telegram</a>
+      </div>
+    </article>
+  </div>
+</section>
 <section id="how" class="sec" style="padding-top:96px;display:flex;flex-direction:column;gap:40px">
 <div class="how-intro">
 <h2>Как мы работаем</h2>
@@ -615,6 +681,7 @@ header .wrap>a{border-color:#e9bb78}
 <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px">
 <a class="btn" href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B2%D0%B0%D1%88%D0%B8%D1%85%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%20%D0%B2%20%D0%BC%D0%BE%D0%B5%D0%B9%20%D1%81%D0%B8%D1%82%D1%83%D0%B0%D1%86%D0%B8%D0%B8." target="_blank" rel="noopener" style="background:#25D366;color:#0E1B2C;padding:11px 15px;font-size:15px;justify-content:center">WhatsApp →</a>
 <a class="btn" href="https://max.ru/u/f9LHodD0cOIw3WgEWbdmNjjYiy1kbuvpEXnxKb44EjOy1hTlTxB1PV5erjA" data-max-greeting="true" data-message="Здравствуйте! Хочу узнать стоимость ваших услуг в моей ситуации." target="_blank" rel="noopener" style="background:#0E1B2C;color:#fff;padding:11px 15px;font-size:15px;justify-content:center">MAX →</a>
+<a class="btn tg-link price-tg" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" >Telegram →</a>
 </div>
 </div>
 </div>
@@ -636,7 +703,7 @@ header .wrap>a{border-color:#e9bb78}
 <details name="credit-faq" class="faq-item"><summary>Нужно ли платить заранее?</summary><p class="muted">Нет. Комиссию вы платите только после того, как деньги поступили на ваш счёт.</p></details>
 <details name="credit-faq" class="faq-item"><summary>Что, если банк откажет?</summary><p class="muted">Если кредит не одобрят, вы ничего не платите. А если шансов нет изначально, мы скажем об этом сразу.</p></details>
 <details name="credit-faq" class="faq-item"><summary>Какая будет ставка?</summary><p class="muted">Её устанавливает банк с учётом кредитной истории, дохода или финансовых показателей бизнеса. Реальный диапазон назовём после анализа.</p></details>
-<details name="credit-faq" class="faq-item"><summary>Можно работать удалённо?</summary><p class="muted">Да. Консультация, анализ и сопровождение проходят в WhatsApp и MAX — из любого города.</p></details>
+<details name="credit-faq" class="faq-item"><summary>Можно работать удалённо?</summary><p class="muted">Да. Консультация, анализ и сопровождение проходят в WhatsApp, MAX и Telegram — из любого города.</p></details>
 <details name="credit-faq" class="faq-item"><summary>Сколько времени занимает подбор?</summary><p class="muted">Первичную оценку шансов даём в день обращения. Сам подбор и решение банка обычно занимают от нескольких дней — точный срок зависит от вашей ситуации и банка.</p></details>
 <details name="credit-faq" class="faq-item"><summary>Какие документы нужны?</summary><p class="muted">Для анкеты на сайте паспорт и сканы документов не нужны. Менеджер заранее объяснит, какие документы понадобятся для дальнейшей работы и как их передать.</p></details>
 <details name="credit-faq" class="faq-item"><summary>Это безопасно? Куда уходят мои данные?</summary><p class="muted">Данные используем только для подбора банка и не передаём третьим лицам без вашего согласия. Деньги банк перечисляет напрямую вам — мы к ним доступа не имеем.</p></details>
@@ -648,13 +715,14 @@ header .wrap>a{border-color:#e9bb78}
 <div class="pad-lg" style="background:#fff;border:1px solid #E1E7EF;border-radius:20px;padding:48px;display:flex;flex-wrap:wrap;gap:48px">
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
 <h2 style="font-size:36px">Бесплатная консультация</h2>
-<p class="muted" style="margin:0">Напишите нам в WhatsApp или MAX: укажите нужную сумму и есть ли действующие кредиты. Ответим в течение часа с 8:00 до 22:00.</p>
+<p class="muted" style="margin:0">Напишите нам в WhatsApp, MAX или Telegram: укажите нужную сумму и есть ли действующие кредиты. Ответим в течение часа с 8:00 до 22:00.</p>
 <div class="muted" style="font-size:15px">Работаем удалённо с клиентами из любого города</div>
 <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
-<div style="font-size:15px;font-weight:600">Выберите удобный мессенджер. Для MAX готовый текст будет скопирован, если браузер разрешит:</div>
+<div style="font-size:15px;font-weight:600">Выберите удобный мессенджер. Для MAX и Telegram готовый текст будет скопирован, если браузер разрешит:</div>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <a href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5%20%D1%83%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D1%88%D0%B0%D0%BD%D1%81%D1%8B%20%D0%BD%D0%B0%20%D0%BA%D1%80%D0%B5%D0%B4%D0%B8%D1%82." class="btn" style="background:#25D366;color:#0E1B2C;padding:14px 24px" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
 <a href="https://max.ru/u/f9LHodD0cOIw3WgEWbdmNjjYiy1kbuvpEXnxKb44EjOy1hTlTxB1PV5erjA" data-max-greeting="true" class="btn" style="background:#0E1B2C;color:#fff;padding:14px 24px" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>MAX</a>
+<a class="btn tg-link form-tg" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" >Telegram</a>
 </div>
 </div>
 </div>
@@ -712,6 +780,7 @@ header .wrap>a{border-color:#e9bb78}
 <div class="q-channel">
 <button type="submit" class="btn q-send q-wa" name="channel" value="WhatsApp">Написать в WhatsApp <span aria-hidden="true">→</span></button>
 <button type="submit" class="btn q-send q-max" name="channel" value="MAX">Скопировать и открыть MAX <span aria-hidden="true">→</span></button>
+<button type="submit" class="btn q-send tg-link" name="channel" value="Telegram">Скопировать и открыть Telegram <span aria-hidden="true">→</span></button>
 </div>
 <p class="muted" style="font-size:14px;margin:0">Без регистрации. Менеджер ответит в течение часа с 8:00 до 22:00.</p>
 <button type="button" class="q-back">← Назад</button>
@@ -725,6 +794,7 @@ header .wrap>a{border-color:#e9bb78}
 <button type="button" class="btn q-submit" id="qCopy">Скопировать анкету</button>
 <a id="qWhatsApp" href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5%20%D1%83%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D1%88%D0%B0%D0%BD%D1%81%D1%8B%20%D0%BD%D0%B0%20%D0%BA%D1%80%D0%B5%D0%B4%D0%B8%D1%82." class="btn q-send q-wa" target="_blank" rel="noopener">Открыть WhatsApp <span aria-hidden="true">→</span></a>
 <a id="qMax" href="https://max.ru/u/f9LHodD0cOIw3WgEWbdmNjjYiy1kbuvpEXnxKb44EjOy1hTlTxB1PV5erjA" class="btn q-send q-max" target="_blank" rel="noopener">Открыть MAX <span aria-hidden="true">→</span></a>
+<a class="btn tg-link q-send" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" id="qTelegram">Открыть Telegram <span aria-hidden="true">→</span></a>
 </div>
 <button type="button" class="q-back" id="qEdit">← Изменить ответы</button>
 </div>
@@ -914,6 +984,7 @@ picker.addEventListener('change', hideResults);
 </footer>
 
 <div class="sticky-cta">
+<a class="btn tg-link mobile-tg" href="https://t.me/alexeyarbt" target="_blank" rel="noopener" >Telegram</a>
 <a href="https://wa.me/79998227987?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C%20%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5%20%D1%83%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D1%88%D0%B0%D0%BD%D1%81%D1%8B%20%D0%BD%D0%B0%20%D0%BA%D1%80%D0%B5%D0%B4%D0%B8%D1%82." class="btn" style="background:#25D366;color:#0E1B2C" target="_blank" rel="noopener">WhatsApp</a>
 <a href="#quiz" class="btn" style="background:#3CC8E8;color:#0E1B2C">Узнать шансы</a>
 </div>
@@ -933,6 +1004,7 @@ document.querySelectorAll('a[href^="https://wa.me/message/"]').forEach(function(
 document.addEventListener('click',function(e){
   var a=e.target.closest('a'); if(!a) return;
   if(a.href.indexOf('wa.me')>-1) goal('click_whatsapp');
+  else if(a.href.startsWith('https://t.me/')) goal('click_telegram');
   else if(a.href.indexOf('max.ru')>-1) {
     goal('click_max');
     if(a.hasAttribute('data-max-greeting') && e.button===0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && navigator.clipboard && navigator.clipboard.writeText){
@@ -999,8 +1071,8 @@ document.addEventListener('click',function(e){
   function prepareManual(text, channel){
     copyText.value=text; qWA.href=whatsappUrl(text); qMax.href=MAX_URL;
     copyStatus.textContent='';
-    document.getElementById('qManualHint').textContent=channel==='MAX'
-      ?'Вставьте скопированную анкету в чат MAX и нажмите «Отправить». Если текст не скопировался, воспользуйтесь кнопкой ниже.'
+    document.getElementById('qManualHint').textContent=channel!=='WhatsApp'
+      ?'Вставьте скопированную анкету в чат '+channel+' и нажмите «Отправить». Если текст не скопировался, воспользуйтесь кнопкой ниже.'
       :'В WhatsApp анкета уже заполнена. Проверьте текст и нажмите «Отправить». Если чат не открылся, воспользуйтесь кнопкой ниже.';
     finish();
   }
@@ -1022,14 +1094,14 @@ document.addEventListener('click',function(e){
           goal('quiz_copy');return true;
         }
       }catch(ignore){}
-      copyStatus.textContent='Текст выделен. Скопируйте его вручную, затем откройте MAX или WhatsApp.';
+      copyStatus.textContent='Текст выделен. Скопируйте его вручную, затем откройте MAX, Telegram или WhatsApp.';
       return false;
     }
   }
   form.addEventListener('submit',async function(e){
     e.preventDefault(); if(busy) return; err.textContent='';
     var channel=e.submitter && e.submitter.value;
-    if(channel!=='WhatsApp' && channel!=='MAX'){err.textContent='Выберите мессенджер';return;}
+    if(!['WhatsApp','MAX','Telegram'].includes(channel)){err.textContent='Выберите мессенджер';return;}
     if(callback.checked && phone.value.replace(/\D/g,'').length!==11){err.textContent='Проверьте номер для обратного звонка';phone.focus();return;}
     if(!document.getElementById('qAgree').checked){err.textContent='Нужно согласие на обработку данных';document.getElementById('qAgree').focus();return;}
     busy=true;
@@ -1040,8 +1112,10 @@ document.addEventListener('click',function(e){
       goal('quiz_whatsapp_open');qWA.click();
     }else{
       if(await copy()){
-        goal('quiz_max_open');goal('click_max');
-        window.location.assign(MAX_URL);
+        var isTelegram = channel === 'Telegram';
+        goal(isTelegram ? 'quiz_telegram_open' : 'quiz_max_open');
+        goal(isTelegram ? 'click_telegram' : 'click_max');
+        window.location.assign(isTelegram ? document.getElementById('qTelegram').href : MAX_URL);
       }
     }
     busy=false;
